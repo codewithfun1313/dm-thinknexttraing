@@ -4307,38 +4307,75 @@
     /* Mobile Bottom Bar & Desktop Floating Actions */
     .mobile-bar {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(320px, calc(100% - 32px));
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
       z-index: 950;
       display: none;
-      background: var(--navy-deep);
-      box-shadow: 0 -10px 25px -12px rgba(0, 0, 0, 0.5);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 12px 32px -6px rgba(10, 25, 61, 0.28);
     }
 
     .mobile-bar a,
     .mobile-bar button {
       all: unset;
       cursor: pointer;
+      position: relative;
       flex: 1;
-      height: 56px;
+      height: 46px;
+      padding: 0 4px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
-      color: var(--white);
-      font-weight: 800;
-      font-size: 0.88rem;
+      gap: 3px;
+      background: transparent;
+      color: #1E3A6D;
+      font-weight: 700;
+      font-size: 11px;
+      line-height: 1.1;
+    }
+
+    .mobile-bar a + a::before,
+    .mobile-bar a + button::before,
+    .mobile-bar button + a::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .mobile-bar .ic {
+      width: 18px;
+      height: 18px;
+      color: #0A193D;
     }
 
     .mobile-bar .wa-action {
-      background: #0F9D3E;
-      color: var(--white);
+      background: transparent;
+      color: #1E3A6D;
+    }
+
+    .mobile-bar .wa-action .ic {
+      color: #15803D;
     }
 
     .mobile-bar .demo-action {
-      background: #F48024;
-      color: var(--white);
+      background: transparent;
+      color: #1E3A6D;
+    }
+
+    .mobile-bar .demo-action .ic {
+      color: #EA580C;
     }
 
     @media (max-width: 820px) {
@@ -5471,10 +5508,14 @@
         top: 6px;
         width: calc(100% - 1rem);
         border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.55);
       }
 
       .site-header.scrolled::before {
         border-radius: 14px;
+        background: rgba(255, 255, 255, 0.58);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
       }
 
       .site-header.scrolled .container {
